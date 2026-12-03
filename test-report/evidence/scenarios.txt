@@ -1,0 +1,40 @@
+### S1  Baseline: on-chain getPrice(AAPL) on both chains
+chain 31337: 230.42 USD (raw 23042000000)
+chain 31338: 230.42 USD (raw 23042000000)
+
+### S2  getPriceByToken(token alias) on chain 31337 (token 0x00000000000000000000000000000000000a0001)
+23042000000 [2.304e10]
+
+### S3  Price move 230.42 -> 236.10 (>50bps) -> push -> readback
+{"snapshotId":6,"results":[{"chainId":31337,"status":"processed"},{"chainId":31338,"status":"processed"}],"failures":[]}
+chain 31337: 236.10 USD (raw 23610000000)
+chain 31338: 236.10 USD (raw 23610000000)
+
+### S4  Deviation policy (scheduler, threshold 50bps, heartbeat 1h): 4bps move must NOT push; 1% move must push
+(waiting 32s: scheduler applies new polling interval only after its current 30s timer fires)
+4bps move : updatedAt before=1796311179 after=1796311179  (unchanged => no push)  price=236.10 USD (raw 23610000000)
+~1% move  : updatedAt before=1796311179 after=1796311223  (changed => pushed)  price=238.60 USD (raw 23860000000)
+
+### S5  Market closed -> getPrice must revert (MarketClosed 0x...), getPriceData still readable
+{"snapshotId":43,"results":[{"chainId":31337,"status":"processed"},{"chainId":31338,"status":"processed"}],"failures":[]}
+Error: server returned an error response: error code 3: execution reverted: custom error 0x0b5f6bf0, data: "0x0b5f6bf0"
+23860000000 [2.386e10]
+1796311230 [1.796e9]
+1796311230 [1.796e9]
+false
+selector check: MarketClosed=0x0b5f6bf0 StalePrice=0x19abf40e Unauthorized=0x82b42900
+reopened -> 238.60 USD (raw 23860000000)
+
+### S6  Unauthorized signer (anvil #5) calls updatePrices -> must revert
+Error: Failed to estimate gas: server returned an error response: error code 3: execution reverted: custom error 0x82b42900, data: "0x82b42900": Unauthorized
+
+### S7  Stale price: fast-forward anvil chain B by 2h (maxPriceAge=3600s) -> getPrice must revert StalePrice
+Error: server returned an error response: error code 3: execution reverted: custom error 0x19abf40e, data: "0x19abf40e"
+(chain 31337 unaffected) -> 238.60 USD (raw 23860000000)
+
+### S8  REST API: public prices, auth enforcement
+{"snapshot_id":44,"asset_id":"0x24b2ed6557a828efa10d79c527e87f6e735834bb5050af672fdb06ba2007a2e6","price":"23860000000","observed_at":1796311235,"market_open":1,"source":"simulation","created_at":1796311235,"symbol":"AAPL","exchange":"NASDAQ","name":"Apple Inc.","active":1,"price_usd":"238.60000000","stale":false}
+admin overview WITHOUT key -> HTTP 401
+admin overview WITH key    -> HTTP 200
+bad price (negative) rejected -> {"error":"Price must be a positive decimal with up to 8 decimals"}
+token lookup /prices/token/31337/0x00000000000000000000000000000000000a0001 -> {"asset_id":"0x24b2ed6557a828efa10d79c527e87f6e735834bb5050af672fdb06ba2007a2e6","source_price":{"snapshot_id":44,"asset_id":"0x24b2ed6557a828efa10d79c527e87f6e735834bb5050af672fdb06ba2007a2e6","price":"23860000000","observed_at":1796311235,"market_open":1,"source":"simulation","created_at":1796311235,"symbol":"AAPL","exchange":"NASDAQ","name":"Apple Inc.","active":1,"price_usd":"238.60000000","st

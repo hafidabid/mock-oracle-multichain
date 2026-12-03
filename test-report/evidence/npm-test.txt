@@ -1,0 +1,19 @@
+
+> equity-oracle@1.0.0 test
+> node --test backend/test/*.test.js
+
+(node:46513) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ Ethereum Keccak vectors and fixed point precision (2.168292ms)
+✔ Idempotent seed, dynamic asset, same snapshot distributed to three chains (12.219709ms)
+Request error: Invalid setting: polling_interval_ms
+Request error: Price outside supported range
+✔ HTTP authentication, OpenAPI, onboarding, push, and lookup by ticker/hash/address (46.366042ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 128.695583

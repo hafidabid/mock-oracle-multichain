@@ -1,0 +1,14 @@
+No files changed, compilation skipped
+
+Ran 8 tests for test/PriceOracle.t.sol:PriceOracleTest
+[PASS] testAliasConflict() (gas: 64640)
+[PASS] testConflictingSameTimestamp() (gas: 72243)
+[PASS] testDualLookup() (gas: 77892)
+[PASS] testMarketClosed() (gas: 68545)
+[PASS] testOutOfOrder() (gas: 71864)
+[PASS] testPause() (gas: 74623)
+[PASS] testStalePrice() (gas: 68881)
+[PASS] testUnauthorized() (gas: 13093)
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 7.00ms (7.58ms CPU time)
+
+Ran 1 test suite in 164.32ms (7.00ms CPU time): 8 tests passed, 0 failed, 0 skipped (8 total tests)

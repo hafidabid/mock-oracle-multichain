@@ -1,0 +1,8 @@
+# FINDING F1 reproduction (anvil automine, chain idle ~40s => latest block ts lags wall clock >30s)
+## backend transactions (newest first)
+{'id': 8, 'chain_id': 31337, 'snapshot_id': 25, 'status': 'UNKNOWN', 'tx_hash': None, 'error': 'The contract function "updatePrices" reverted with the following signature:\n0xcea61d22'}
+{'id': 7, 'chain_id': 31338, 'snapshot_id': 25, 'status': 'UNKNOWN', 'tx_hash': None, 'error': 'The contract function "updatePrices" reverted with the following signature:\n0xcea61d22'}
+{'id': 6, 'chain_id': 31337, 'snapshot_id': 6, 'status': 'CONFIRMED', 'tx_hash': '0xf8b4ac99bb5fe0f591edfd6e20a0cc4f71c2dfcbd6e6d25cdeacc544318a1d5a', 'error': None}
+## selector 0xcea61d22 = 0xcea61d22  (contract rejects observedAt > block.timestamp+30)
+## after evm_mine + manual /admin/sync -> API says processed, but on-chain price stays at the old value:
+{"snapshotId":35,"results":[{"chainId":31337,"status":"processed"}],"failures":[]}

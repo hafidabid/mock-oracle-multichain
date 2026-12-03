@@ -1,0 +1,10 @@
+# F1 fix verification (chain 31337 idle 45s, block ts lags wall clock >30s)
+sync #1: {"snapshotId":6,"results":[{"chainId":31337,"status":"processed"}],"failures":[]}
+latest tx status: FAILED | The contract function "updatePrices" reverted with the following signature:
+0xcea61d22
+sync #2 (after block mined): {"snapshotId":7,"results":[{"chainId":31337,"status":"processed"}],"failures":[]}
+latest tx status: SUBMITTED
+on-chain AAPL: 23042000000 [2.304e10]  (expected 25000000000)
+sync #3 (tx mined): {"snapshotId":8,"results":[{"chainId":31337,"status":"processed"}],"failures":[]}
+latest tx status: SUBMITTED
+on-chain AAPL: 25000000000 [2.5e10]  (expected 25000000000)

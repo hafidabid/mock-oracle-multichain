@@ -1,0 +1,7 @@
+Deployment tx: 0x2ae050e9972754d94e89b8ec109b2da9e976cc78a0fada3a48581d17f4c491b8
+{
+  "chainId": 31338,
+  "mode": "evm",
+  "rpcEnvKey": "ANVIL_B_RPC_URL",
+  "oracleAddress": "0x5fbdb2315678afecb367f032d93f642f64180aa3"
+}
