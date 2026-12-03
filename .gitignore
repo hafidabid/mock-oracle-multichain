@@ -1,0 +1,7 @@
+.env
+node_modules/
+data/*
+!data/.gitkeep
+contracts/out/
+contracts/cache/
+artifacts/

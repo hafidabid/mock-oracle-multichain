@@ -1,0 +1,6 @@
+{
+  "name":"equity-oracle", "version":"1.0.0", "private":true, "type":"module",
+  "engines":{"node":">=22.13.0"},
+  "scripts":{"start":"node --env-file-if-exists=.env backend/src/server.js","seed":"node --env-file-if-exists=.env backend/src/seed.js","test":"node --test backend/test/*.test.js","compile":"node backend/src/compile.js","deploy":"node --env-file-if-exists=.env backend/src/deploy.js"},
+  "optionalDependencies":{"viem":"^2.23.0","solc":"0.8.24","swagger-ui-dist":"^5.18.0"}
+}
